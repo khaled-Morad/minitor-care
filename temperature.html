@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Body Temperature Result</title>
+    
+    <style>
+        body { margin: 40px; }
+        .status-box {
+          display: none;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 16px;
+            max-width: 800px;
+            font-family: Arial, sans-serif;
+            text-align: justify;
+        }
+
+        .nor {
+            background-color: rgba(34, 197, 94, 0.25);
+            border-left: 6px solid #16a34a;
+        }
+
+        .hi {
+            background-color: rgba(220, 38, 38, 0.18);
+            border-left: 6px solid #dc2626;
+        }
+
+        .lo {
+            background-color: rgba(2, 132, 199, 0.18);
+            border-left: 6px solid #0284c7;
+        }
+
+        a { text-decoration: none; color: black; }
+        a:hover { text-shadow: 0px 0px 20px purple; }
+        a:active { color: red; }
+
+
+       
+              body {
+      text-align: justify;
+      background-image: url(temp.jpg);
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+       
+            span{color:red;}
+    </style>
+</head>
+<body>
+
+
+
+    <h1>Body Temperature Status</h1>
+    <h2 id="raw-value"></h2>
+
+    <div id="high-temp" class="status-box hi">
+        <h2>High Body Temperature</h2>
+        <h3><p>The recorded body temperature is above the typical normal range (36.1–37.2 °C).</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Rest in a cool, well-ventilated room and remove excess layers of clothing.</li>
+            <br/>
+            <li>Drink plenty of water, electrolyte solutions, or clear broths to prevent dehydration.</li>
+            <br/>
+            <li>Use a cool, damp cloth on your forehead or wrists to help ease discomfort.</li>
+            <br/>
+            <li>Consult a doctor if the fever is very high, lasts more than a couple of days, or comes with severe symptoms like stiff neck or confusion.</li>
+        </ul></h3>
+        <h2>Foods &amp; Drinks That Help During Fever</h2>
+        <h3><ul>
+            <li>Hydrating fruits (e.g., watermelon, oranges, cucumber, strawberries)</li>
+            <li>Light, soothing liquids (e.g., warm broth, herbal teas, oral rehydration fluids)</li>
+            <li>Easy-to-digest foods (e.g., yogurt, applesauce, plain rice, oatmeal)</li>
+            <li>Vitamin-C rich foods (e.g., kiwi, bell peppers, berries)</li>
+        </ul></h3>
+              <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</sapn></a></h3>
+
+    </div>
+
+    <div id="low-temp" class="status-box lo">
+        <h2>Low Body Temperature</h2>
+        <h3><p>The recorded body temperature is below the typical normal range (36.1–37.2 °C).</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Move indoors or away from drafts and cold surfaces immediately.</li>
+            <br/>
+            <li>Replace wet clothing with dry, warm layers and cover your head and extremities.</li>
+            <br/>
+            <li>Use warm blankets or gentle body heat (avoid direct scorching heat on bare skin).</li>
+            <br/>
+            <li>Seek urgent medical care if shivering stops, speech slurs, or severe drowsiness occurs.</li>
+        </ul></h3>
+        <h2>Foods &amp; Drinks That Help Warm the Body</h2>
+        <h3><ul>
+            <li>Warm, comforting liquids (e.g., ginger tea, warm soup, bone broth)</li>
+            <li>Steady energy sources (e.g., oatmeal, sweet potatoes, whole-grain toast)</li>
+            <li>Iron-rich &amp; protein foods (e.g., lentils, eggs, lean meats, beans)</li>
+            <li>Warming spices &amp; healthy fats (e.g., cinnamon, nuts, olive oil)</li>
+        </ul></h3>
+              <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</sapn></a></h3>
+    </div>
+
+    <div id="normal-temp" class="status-box nor">
+        <h2>Normal Body Temperature</h2>
+        <h3><p>The recorded body temperature is within the typical healthy range (36.1–37.2 °C).</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Your body temperature is in a healthy, balanced range.</li>
+            <br/>
+            <li>Stay consistently hydrated throughout the day and dress appropriately for the weather.</li>
+            <br/>
+            <li>Maintain balanced sleep and regular physical activity to support immunity.</li>
+            <br/>
+            <li>Re-check your temperature if you start feeling unwell or notice chills.</li>
+        </ul></h3>
+        <h2>Foods to Maintain Healthy Thermoregulation</h2>
+        <h3><ul>
+            <li>Leafy greens &amp; colorful vegetables (e.g., spinach, broccoli, carrots, peppers)</li>
+            <li>Balanced proteins (e.g., fish, poultry, eggs, legumes)</li>
+            <li>Whole grains (e.g., oats, quinoa, brown rice)</li>
+            <li>Hydrating fruits &amp; healthy fats (e.g., apples, citrus, avocados, nuts)</li>
+        </ul></h3>
+               <h3><b>Note:</b>If you are interested in learning more,,<a href="https://www.webmd.com/first-aid/normal-body-temperature"><span>Click here</sapn></a></h3>
+    </div>
+
+    <br>
+
+    <h2><a href="index.html"><span>Home page:</span></a></h2>
+
+    <script>
+        window.onload = function () {
+            var tempValue = localStorage.getItem("bodyTempValue");
+            var rawEl = document.getElementById("raw-value");
+
+            if (tempValue === null || tempValue === "") {
+                rawEl.textContent = "Entered Value: No data";
+                return;
+            }
+
+            var value = Number(tempValue);
+            if (isNaN(value)) {
+                rawEl.textContent = "Entered Value: Invalid data";
+                return;
+            }
+
+            rawEl.textContent = "Entered Value: " + value + " °C";
+
+            document.getElementById("high-temp").style.display = "none";
+            document.getElementById("low-temp").style.display = "none";
+            document.getElementById("normal-temp").style.display = "none";
+
+            document.body.classList.remove("bg-no", "bg-hi", "bg-lo");
+
+            if (value > 37.2) {
+                document.getElementById("high-temp").style.display = "block";
+                document.body.classList.add("bg-hi");
+            } else if (value < 36.1) {
+                document.getElementById("low-temp").style.display = "block";
+                document.body.classList.add("bg-lo");
+            } else {
+                document.getElementById("normal-temp").style.display = "block";
+                document.body.classList.add("bg-no");
+            }
+        };
+    </script>
+        <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Sugar Result</title>
+
+    <style>
+        body { margin: 40px; }
+        .status-box {
+            display: none;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 16px;
+            max-width: 800px;
+            font-family: Arial, sans-serif;
+            text-align: justify;
+        }
+
+        .nor {
+            background-color: rgba(34, 197, 94, 0.25);
+            border-left: 6px solid #16a34a;
+        }
+
+        .hi {
+            background-color: rgba(220, 38, 38, 0.18);
+            border-left: 6px solid #dc2626;
+        }
+
+        .lo {
+            background-color: rgba(2, 132, 199, 0.18);
+            border-left: 6px solid #0284c7;
+        }
+
+        a { text-decoration: none; color: black; }
+        a:hover { text-shadow: 0px 0px 20px purple; }
+        a:active { color: red; }
+
+  
+                    body {
+      text-align: justify;
+      background-image: url(suger.jpg);
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+
+      span{color:red;}
+    </style>
+</head>
+<body>
+
+
+
+
+
+
+
+
+    <h1>Blood Sugar Status</h1>
+    <h2 id="raw-value"></h2>
+
+    <div id="high-sugar" class="status-box hi">
+        <h2>High Blood Sugar</h2>
+        <h3><p>The recorded value is above the expected normal range.</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Drink plenty of water to help flush excess sugar from your body.</li>
+            <br/>
+            <li>Take a light walk or gentle physical activity if you feel well.</li>
+            <br/>
+            <li>Avoid sugary drinks, sweets, and refined carbohydrates.</li>
+            <br/>
+            <li>Consult a doctor if readings remain high or symptoms like excessive thirst occur.</li>
+        </ul></h3>
+        <h2>Foods That Help Lower Blood Sugar</h2>
+        <h3><ul>
+            <li>Leafy greens &amp; non-starchy vegetables (e.g., spinach, broccoli, cucumber)</li>
+            <li>High-fiber legumes (e.g., lentils, chickpeas, black beans)</li>
+            <li>Healthy fats &amp; nuts (e.g., almonds, walnuts, chia seeds, avocado)</li>
+            <li>Whole grains in moderation (e.g., oats, quinoa, barley)</li>
+        </ul></h3>
+         <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</sapn></a></h3>
+    </div>
+
+    <div id="low-sugar" class="status-box lo">
+        <h2>Low Blood Sugar</h2>
+        <h3><p>The recorded value is below the expected normal range.</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Consume 15 grams of fast-acting carbs immediately (e.g., juice or glucose tablets).</li>
+            <br/>
+            <li>Wait 15 minutes and re-check your blood sugar reading.</li>
+            <br/>
+            <li>Once it stabilizes, eat a small balanced snack with protein and carbs.</li>
+            <br/>
+            <li>Seek medical care if severe dizziness, confusion, or fainting occurs.</li>
+        </ul></h3>
+        <h2>Foods That Help Raise Blood Sugar</h2>
+        <h3><ul>
+            <li>Fast-acting liquids (e.g., orange juice, apple juice, regular soda)</li>
+            <li>Quick sugar sources (e.g., 1 tablespoon of honey, sugar, or glucose tablets)</li>
+            <li>Follow-up snacks (e.g., peanut butter on crackers, yogurt with fruit)</li>
+            <li>Dried fruits (e.g., raisins or dates in small amounts)</li>
+        </ul></h3> 
+         <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</sapn></a></h3>    
+    </div>
+
+    <div id="normal-sugar" class="status-box nor">
+        <h2>Normal Blood Sugar</h2>
+        <h3><p>The recorded value is within the normal range.</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Your blood sugar is in a healthy, balanced range.</li>
+            <br/>
+            <li>Maintain regular meal times and balanced carbohydrate intake.</li>
+            <br/>
+            <li>Stay physically active and hydrated throughout the day.</li>
+            <br/>
+            <li>Continue monitoring your readings periodically.</li>
+        </ul></h3>
+        <h2>Foods for Maintaining Health</h2>
+        <h3><ul>
+            <li>Leafy greens &amp; vegetables (e.g., spinach, peppers, broccoli)</li>
+            <li>Whole fruits in moderation (e.g., berries, apples, oranges)</li>
+            <li>Lean proteins (e.g., eggs, fish, chicken, lentils)</li>
+            <li>Whole grains &amp; healthy fats (e.g., oats, brown rice, olive oil, nuts)</li>
+        </ul></h3>
+               <h3><b>Note:</b>If you are interested in learning more,,<a href="https://www.t2dnetwork.ca/post/personalized-blood-sugar?gad_source=1&gad_campaignid=23776837142&gbraid=0AAAABB42ZsTvCWgiNfvY1zS2oEBu9ZRi1&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-7A2QM7l5elmHERNkPSjh5TgB4x4m2cimx0kTnVcnpCROYTUroc4HwaAhxvEALw_wcB"><span>Click here</sapn></a></h3>
+    </div>
+
+    <br>
+
+    <h2><a href="index.html"><span>Home page:</span></a></h2>
+
+    <script>
+        window.onload = function () {
+            var sugarValue = localStorage.getItem("bloodSugarValue");
+            var rawEl = document.getElementById("raw-value");
+
+            if (sugarValue === null || sugarValue === "") {
+                rawEl.textContent = "Entered Value: No data";
+                return;
+            }
+
+            var value = Number(sugarValue);
+            rawEl.textContent = "Entered Value: " + value + " mg/dL";
+
+            document.getElementById("high-sugar").style.display = "none";
+            document.getElementById("low-sugar").style.display = "none";
+            document.getElementById("normal-sugar").style.display = "none";
+
+            document.body.classList.remove("bg-no", "bg-hi", "bg-lo");
+
+            if (value > 140) {
+                document.getElementById("high-sugar").style.display = "block";
+                document.body.classList.add("bg-hi");
+            } else if (value < 70) {
+                document.getElementById("low-sugar").style.display = "block";
+                document.body.classList.add("bg-lo");
+            } else {
+                document.getElementById("normal-sugar").style.display = "block";
+                document.body.classList.add("bg-no");
+            }
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

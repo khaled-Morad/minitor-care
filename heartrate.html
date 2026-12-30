@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Rate Result</title>
+
+    <style>
+        body { margin: 40px; }
+        .status-box {
+            display: none;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 16px;
+            max-width: 800px;
+            font-family: Arial, sans-serif;
+            text-align: justify;
+        }
+
+        .nor {
+            background-color: rgba(34, 197, 94, 0.25);
+            border-left: 6px solid #16a34a;
+        }
+
+        .hi {
+            background-color: rgba(220, 38, 38, 0.18);
+            border-left: 6px solid #dc2626;
+        }
+
+        .lo {
+            background-color: rgba(2, 132, 199, 0.18);
+            border-left: 6px solid #0284c7;
+        }
+
+        a { text-decoration: none; color: black; }
+        a:hover { text-shadow: 0px 0px 20px purple; }
+        a:active { color: red; }
+
+       
+              body {
+      text-align: justify;
+      background-image: url(rate.jpg);
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+       
+
+          
+
+        span{color:red;}
+    </style>
+</head>
+<body>
+
+
+
+
+
+
+    <h1>Heart Rate Status</h1>
+    <h2 id="raw-value"></h2>
+
+    <div id="high-rate" class="status-box hi">
+        <h2>High Heart Rate</h2>
+        <h3><p>The recorded resting heart rate is above the typical normal range (60–100 BPM).</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Sit or lie down in a calm place and try slow, deep breathing exercises.</li>
+            <br/>
+            <li>Drink a glass of cool water, as dehydration can cause your heart to beat faster.</li>
+            <br/>
+            <li>Avoid caffeine, energy drinks, nicotine, and heavy physical exertion.</li>
+            <br/>
+            <li>Seek medical attention if you feel chest pain, shortness of breath, dizziness, or fainting.</li>
+        </ul></h3>
+        <h2>Foods That Help Support a Calmer Heart Rate</h2>
+        <h3><ul>
+            <li>Potassium-rich foods (e.g., bananas, avocados, sweet potatoes, spinach)</li>
+            <li>Magnesium-rich foods (e.g., almonds, pumpkin seeds, dark chocolate, beans)</li>
+            <li>Omega-3 rich fish (e.g., salmon, sardines, mackerel)</li>
+            <li>Hydrating foods &amp; herbal drinks (e.g., watermelon, cucumber, chamomile tea)</li>
+        </ul></h3>
+                 <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</sapn></a></h3>
+    </div>
+
+    <div id="low-rate" class="status-box lo">
+        <h2>Low Heart Rate</h2>
+        <h3><p>The recorded resting heart rate is below the typical normal range (60–100 BPM). Note that athletes often have lower resting rates naturally.</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Pause and rest if you are feeling tired, weak, or lightheaded.</li>
+            <br/>
+            <li>Stay hydrated and avoid sudden changes in posture (stand up slowly).</li>
+            <br/>
+            <li>Review any medications you take with a doctor, as some can lower heart rate.</li>
+            <br/>
+            <li>Seek urgent medical care if you experience fainting, confusion, chest pain, or severe fatigue.</li>
+        </ul></h3>
+        <h2>Foods That Support Healthy Heart Function &amp; Energy</h2>
+        <h3><ul>
+            <li>Electrolyte-rich foods (e.g., bananas, oranges, coconut water, leafy greens)</li>
+            <li>Complex carbohydrates for steady energy (e.g., oats, brown rice, whole-grain bread)</li>
+            <li>Lean proteins (e.g., eggs, chicken, fish, lentils)</li>
+            <li>Healthy fats &amp; nuts (e.g., walnuts, olive oil, flaxseeds)</li>
+        </ul></h3> 
+                 <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</sapn></a></h3>    
+    </div>
+
+    <div id="normal-rate" class="status-box nor">
+        <h2>Normal Heart Rate</h2>
+        <h3><p>The recorded resting heart rate is within the typical healthy range (60–100 BPM).</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Your resting heart rate is in a healthy, balanced range.</li>
+            <br/>
+            <li>Maintain regular aerobic exercise like walking, swimming, or cycling.</li>
+            <br/>
+            <li>Manage stress through good sleep habits and relaxation techniques.</li>
+            <br/>
+            <li>Keep staying hydrated and monitor your pulse periodically.</li>
+        </ul></h3>
+        <h2>Heart-Healthy Foods to Maintain Your Rhythm</h2>
+        <h3><ul>
+            <li>Leafy greens &amp; colorful vegetables (e.g., spinach, kale, broccoli, bell peppers)</li>
+            <li>Berries &amp; whole fruits (e.g., blueberries, apples, oranges)</li>
+            <li>Omega-3 &amp; healthy fats (e.g., salmon, walnuts, chia seeds, olive oil)</li>
+            <li>Whole grains &amp; legumes (e.g., oats, quinoa, chickpeas, lentils)</li>
+        </ul></h3>
+             <h3><b>Note:</b>If you are interested in learning more,,<a href="https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse"><span>Click here</sapn></a></h3>
+    </div>
+
+    <br>
+
+    <h2><a href="index.html"><span>Home page</span></a></h2>
+
+    <script>
+        window.onload = function () {
+            var rateValue = localStorage.getItem("heartRateValue");
+            var rawEl = document.getElementById("raw-value");
+
+            if (rateValue === null || rateValue === "") {
+                rawEl.textContent = "Entered Value: No data";
+                return;
+            }
+
+            var value = Number(rateValue);
+            rawEl.textContent = "Entered Value: " + value + " BPM";
+
+            document.getElementById("high-rate").style.display = "none";
+            document.getElementById("low-rate").style.display = "none";
+            document.getElementById("normal-rate").style.display = "none";
+
+            document.body.classList.remove("bg-no", "bg-hi", "bg-lo");
+
+            if (value > 100) {
+                document.getElementById("high-rate").style.display = "block";
+                document.body.classList.add("bg-hi");
+            } else if (value < 60) {
+                document.getElementById("low-rate").style.display = "block";
+                document.body.classList.add("bg-lo");
+            } else {
+                document.getElementById("normal-rate").style.display = "block";
+                document.body.classList.add("bg-no");
+            }
+        };
+    </script>
+        <script src="script.js"></script>
+</body>
+</html>

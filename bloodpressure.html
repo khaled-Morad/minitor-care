@@ -1,0 +1,178 @@
+<html lang="en">
+<head>
+    <title>Blood Pressure Result</title>
+   
+    <style>
+        body{margin:40px; }
+        .status-box {
+            display: none;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 16px;
+            max-width: 800px;
+            font-family: Arial, sans-serif;
+            text-align: justify;
+        }
+
+        .nor {
+            background-color: rgba(34, 197, 94, 0.25);
+            border-left: 6px solid #16a34a;
+        }
+
+        .hi {
+            background-color: rgba(220, 38, 38, 0.18);
+            border-left: 6px solid #dc2626;
+        }
+
+        .lo {
+            background-color: rgba(2, 132, 199, 0.18);
+            border-left: 6px solid #0284c7;
+        }
+
+        a { text-decoration: none; color: black; }
+        a:hover { text-shadow: 0px 0px 20px purple; }
+        a:active { color: red; }
+
+  
+            body {
+      text-align: justify;
+      background-image: url(pre.jpg);
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+
+
+        span{color:red;}
+        
+
+
+               
+
+
+
+    </style>
+</head>
+<body>
+
+
+
+    <h1>Blood Pressure Status</h1>
+    <h2 id="raw-value"></h2>
+
+    <div id="high-pressure" class="status-box hi" >
+          <h2>High Blood Pressure</h2>
+        <h3><p>The recorded value is above the expected normal range.</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Rest quietly for 5–10 minutes and re-measure your blood pressure.</li>
+            <br/>
+            <li>Cut back on salt, processed snacks, caffeine, and sugary drinks.</li>
+            <br/>
+            <li>Drink water consistently and avoid smoking or sudden heavy exertion.</li>
+            <br/>
+            <li>Consult a doctor if readings stay elevated or symptoms appear.</li>
+        </ul></h3>
+        <h2>Foods That Help Lower Blood Pressure</h2>
+        <h3><ul>
+            <li>Leafy greens &amp; beets (e.g., spinach, Swiss chard, beet juice)</li>
+            <li>Potassium-rich fruits (e.g., bananas, avocados, oranges, kiwi)</li>
+            <li>Fatty fish &amp; berries (e.g., salmon, sardines, blueberries, strawberries)</li>
+            <li>Legumes, oats &amp; unsalted nuts (e.g., lentils, chickpeas, oats, pumpkin seeds)</li>
+        </ul></h3>
+        <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</span></a></h3>
+     
+    </div>
+
+    <div id="low-pressure" class="status-box lo">
+        <h2>Low blood ressure</h2>
+        <h3><p>The recorded value is below the expected normal range.</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Sit or lie down and re-check your reading after a few minutes.</li>
+            <br/>
+            <li>Drink water or an electrolyte beverage to support hydration.</li>
+            <br/>
+            <li>Stand up slowly from sitting or lying positions.</li>
+            <br/>
+            <li>Seek medical care if dizziness, fainting, or chest discomfort occurs.</li>
+        </ul></h3>
+         <h2>Foods that Help highter blood pressure</h2>
+        <h3>
+        <ul>
+            <li>Hydrating fluids & soups (e.g., water, broth-based soups, electrolyte drinks) </li>
+            <li>Modest sodium sources (e.g., olives, salted nuts, pickles in small amounts) </li>
+            <li>B-vitamin & folate foods (e.g., eggs, lentils, leafy greens, fortified grains) </li>
+            <li>Small, frequent meals (e.g., oatmeal, yogurt with fruit, whole-grain crackers) </li>
+        </ul></h3>
+    <h3><b>Note:</b>If you feel that things are getting worse,,<a href="https://jordan.gov.jo/EN/List/Contact_Us_2"><span>Press Emergency</span></a></h3>
+
+   
+    
+    </div>
+
+    <div id="normal-pressure" class="status-box nor">
+        <h2>Normal Blood Pressure</h2>
+        <h3><p>The recorded value is within the normal range.</p></h3>
+        <h3>Awareness Advice :</h3>
+        <h3><ul>
+            <li>Your blood pressure is in a healthy, optimal range.</li>
+            <br/>
+            <li>Maintain your balanced diet and low-sodium habits.</li>
+            <br/>
+            <li>Stay physically active with regular daily movement.</li>
+            <br/>
+            <li>Keep monitoring your readings periodically.</li>
+          </ul></h3>
+          <h2>Foods for Maintaining Health</h2>
+          <h3><ul>
+            <li>Leafy greens &amp; vegetables (e.g., spinach, broccoli, bell peppers)</li>
+            <li>Whole fruits (e.g., apples, berries, oranges, bananas)</li>
+            <li>Whole grains (e.g., oats, brown rice, whole-wheat bread)</li>
+            <li>Healthy proteins (e.g., lentils, eggs, fish, lean chicken)</li>
+           </ul></h3>
+            <h3><b>Note:</b>If you are interested in learning more,,<a href="hhttps://en.wikipedia.org/wiki/Blood_pressure"><span>Click here</span></a></h3>
+      </div>
+
+    <br>
+
+    <h2><a href="index.html"> <span>Home page:</span></a></h2>
+
+    <script>
+
+        window.onload = function () {
+
+            var pressureValue = localStorage.getItem("bloodPressureValue");
+            var rawEl = document.getElementById("raw-value");
+
+            if (pressureValue === null || pressureValue === "") {
+                rawEl.textContent = "Entered Value: No data";
+                return;
+                var metricType = localStorage.getItem("healthMetricType") || "bp";
+        }
+
+            var value = Number(pressureValue);
+            rawEl.textContent = "Entered Value: " + value;
+
+            document.getElementById("high-pressure").style.display = "none";
+            document.getElementById("low-pressure").style.display = "none";
+            document.getElementById("normal-pressure").style.display = "none";
+
+            document.body.classList.remove("bg-no", "bg-hi", "bg-lo");
+
+            if (value > 140) {
+                document.getElementById("high-pressure").style.display = "block";
+                document.body.classList.add("bg-hi");
+            } else if (value < 90) {
+                document.getElementById("low-pressure").style.display = "block";
+                document.body.classList.add("bg-lo");
+            } else {
+                document.getElementById("normal-pressure").style.display = "block";
+                document.body.classList.add("bg-no");
+            }
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

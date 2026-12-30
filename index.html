@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Health Monitor</title>
+  <link rel="stylesheet" type="text/css" href="nova.css">
+  <style>
+    body {
+      text-align: justify;
+      background-image: url(back.jpg);
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+  
+
+    .text {
+      background-color: rgba(255, 255, 255, 0.8);
+      min-width: 400px;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 70px;
+      line-height: 1.8;
+      font-family: Arial, "Lucida Calligraphy";
+      border:dashed black;
+
+    }
+
+    .allah {
+      direction: rtl;
+      display: block;
+      text-align: right;
+    }
+
+    input:focus { color: red; }
+     
+
+    span{font-weight: bold}
+    
+  </style>
+</head>
+<body>
+  
+<fieldset class="bar1">
+  <legend><span>Choose of them</span></legend>
+  <div class="bar">
+    <h2><a href="javascript:void(0)" onclick="Box()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-stethoscope preview-icon"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>Blood Pressure</a></h2>
+
+    <h2><a href="javascript:void(0)" onclick="sugarBox()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets preview-icon"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>Blood Sugar/Glucose</a></h2>
+
+    <h2><a href="javascript:void(0)" onclick="rateBox()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-pulse preview-icon"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>Heart Rate</a></h2>
+
+    <h2><a href="javascript:void(0)" onclick="temperatureBox()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thermometer preview-icon"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0"/></svg>Body Temperature</a></h2>
+  </div>
+</fieldset>
+
+
+  <h1 class="text">
+    Health is a great blessing whose true value we may not realize until we lose it; it is what gives us the ability to stand, strive, and achieve our dreams.Caring for the body and soul is not a luxury, but rather gratitude for this blessing and the preservation of a trust bestowed upon us by allah. Always remember that if you give your body a little care today, it will give you much strength and well-being tomorrow.
+    <br/>
+    <span class="allah">قال تعالى: (وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ﴾ [الشعراء: 80]</span>
+  </h1>
+
+
+
+  <div class="box" id="pre">
+    <h3>Blood Pressure:</h3>
+    <input type="number" id="inputpre" placeholder="Enter pressure value" required="required">
+    <br><br>
+    <button onclick="goToBpPage()">Show Result</button>
+    <button onclick="closebox()">Close</button>
+  </div>
+
+<div id="sugar-box" class="box">
+  <h3>Blood Sugar:</h3>
+  <input type="number" id="sugar-input" placeholder="Enter blood sugar level">
+  <br><br>
+  <button onclick="goToSugarPage()">Show Result</button>
+  <button onclick="closeSugarBox()">Close</button>
+</div>
+
+
+<div id="rate-box" class="box">
+
+  <h3>Heart Rate:</h3>
+  <input type="number" id="rate-input" placeholder="Enter the heart rate">
+  <br><br>
+  <button onclick="goToRatePage()">Show Result</button>
+  <button onclick="closeRateBox()">Close</button>
+</div>
+
+
+<div id="temp-box" class="box">
+  <h3>Temperature body:</h3>
+  <input type="number" id="temp-input" placeholder="Enter the temperature body" >
+  <br><br>
+  <button onclick="goToTemperaturePage()">Show Result</button>
+  <button onclick="closeTemperatureBox()">Close</button>
+</div>
+
+  
+
+<script src="script.js"></script>
+
+</body>
+</html>
